@@ -1,33 +1,43 @@
-# Toxic Comment Detection
+# Toxic Comment Classification
 
-**Year 2 · Semester 1 · Artificial Intelligence and Machine Learning · Group project**
+**Year 2, Semester 1 · Artificial Intelligence and Machine Learning · group project**
 
-This project explores whether a machine-learning model can identify toxic comments from text. Its notebook builds a staged natural-language-processing workflow, compares support-vector classifiers, and reports classification metrics. It is an academic group project, and this portfolio repository keeps the group context clear.
+This repository records the course project and adds a separate, reproducible multi-label baseline. The goal is to classify six toxicity categories from comment text while keeping the holdout data out of vectorizer fitting.
 
-## Project materials
+## What is in this repository
 
-- [`FULL_PIPELINE.ipynb`](FULL_PIPELINE.ipynb) contains the exploratory analysis, text preparation and model experiments. Notebook outputs were cleared so a fresh run does not present old results as a current execution.
-- [`train2.csv`](train2.csv) is the provided input dataset. It contains comment text and six toxicity labels, plus the derived `any_toxic` target.
-- [`docs/method-and-reproduction.md`](docs/method-and-reproduction.md) describes the workflow, setup, limitations and reproducibility requirements.
+- [`FULL_PIPELINE.ipynb`](FULL_PIPELINE.ipynb) is the supplied group-project notebook, retained as course material with saved outputs cleared.
+- [`src/toxicity_model.py`](src/toxicity_model.py) is a standalone portfolio extension. It trains six one-vs-rest Linear SVM classifiers over TF-IDF features, evaluates each label on a holdout split, saves a model, and supports text predictions.
+- [`train2.csv`](train2.csv) is the supplied dataset with comment text and six labels. The extra `any_toxic` column is not used by the new multi-label model.
+- [`docs/method-and-reproduction.md`](docs/method-and-reproduction.md) explains the source project, the new workflow, and evaluation caveats.
 
-The supplied ZIP also contained large intermediate CSV exports and Jupyter checkpoint files. They are excluded because the notebook regenerates those intermediate files and they add roughly 174 MB of duplicate data.
+The course ZIP also contained large intermediate CSV exports and Jupyter checkpoint files. Those generated artifacts are left out. The original combined notebook and the new implementation are kept distinct so the portfolio addition is easy to identify.
 
-## Quick start
+## Run the portfolio extension
 
-The notebook expects `train2.csv` beside it. Create a Python environment and install the libraries used by the notebook:
+Use Python 3.10 or newer. From the repository root:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment, then install:
+Activate the environment, then install dependencies and train:
 
 ```bash
-python -m pip install numpy pandas matplotlib seaborn scikit-learn nltk imbalanced-learn wordcloud
+python -m pip install -r requirements.txt
+python -m src.toxicity_model train --data train2.csv
 ```
 
-Open the notebook in Jupyter and run cells in order. NLTK resources are downloaded by notebook cells as needed. Details and known limitations are in the [method guide](docs/method-and-reproduction.md).
+The command writes `artifacts/toxicity_model.joblib` and `artifacts/holdout_metrics.json`. To try inference after training:
 
-## Portfolio note
+```bash
+python -m src.toxicity_model predict --model artifacts/toxicity_model.joblib "Example comment text"
+```
 
-This is a group-project record from Year 2 Semester 1. No individual teammate names or module allocations were present in the supplied archive, so this repository does not invent them. Model performance should be interpreted as an educational experiment, not as evidence of a deployable moderation system.
+Run lightweight checks with `python -m pytest`.
+
+## Attribution and limitations
+
+The notebook and dataset came from the supplied archive for a Year 2 Semester 1 group project. The matching group repository is [ThisulHerath/Toxic-comment-detection](https://github.com/ThisulHerath/Toxic-comment-detection). The standalone pipeline and portfolio documentation here are a separate extension. The archive did not specify member names or individual contributions, so none are inferred.
+
+This is an academic baseline, not a moderation product. Toxicity labels are subjective, and false positives can disproportionately affect identity-related language. Review per-label precision and recall and conduct subgroup error analysis before any real-world use. The included comments can contain harmful language.
