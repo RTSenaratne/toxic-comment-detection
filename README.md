@@ -38,6 +38,6 @@ Run lightweight checks with `python -m pytest`.
 
 ## Attribution and limitations
 
-The notebook and dataset came from the supplied archive for a Year 2 Semester 1 group project. The matching group repository is [ThisulHerath/Toxic-comment-detection](https://github.com/ThisulHerath/Toxic-comment-detection). The standalone pipeline and portfolio documentation here are a separate extension. The archive did not specify member names or individual contributions, so none are inferred.
+The notebook and dataset came from the supplied archive for a Year 2 Semester 1 group project. This repository keeps the course material and adds a separate standalone pipeline. The archive did not specify member names or individual contributions, so none are inferred.
 
 This is an academic baseline, not a moderation product. Toxicity labels are subjective, and false positives can disproportionately affect identity-related language. Review per-label precision and recall and conduct subgroup error analysis before any real-world use. The included comments can contain harmful language.

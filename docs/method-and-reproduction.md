@@ -28,4 +28,4 @@ The random holdout split does not guarantee equal label balance in both partitio
 
 ## Attribution
 
-The course notebook and dataset were provided in the user's archive for a Year 2 Semester 1 group project. The matching group repository is [ThisulHerath/Toxic-comment-detection](https://github.com/ThisulHerath/Toxic-comment-detection). This repository keeps that course material identifiable and adds a separate implementation. No member names or individual task ownership were included in the archive, so those details are left unspecified.
+The course notebook and dataset were provided in the supplied archive for a Year 2 Semester 1 group project. This repository keeps that course material identifiable and adds a separate implementation. No member names or individual task ownership were included in the archive, so those details are left unspecified.
